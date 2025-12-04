@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok - Dapatkan Koin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f1f3f5;
+            color: #161823;
+        }
+
+        /* Header */
+        .header {
+            background-color: #fff;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e8e8e8;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tiktok-icon {
+            width: 28px;
+            height: 28px;
+        }
+
+        .header-logo span {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .search-box {
+            background-color: #f1f1f2;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 92px;
+            width: 360px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .btn-login {
+            background-color: #fe2c55;
+            color: white;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1150px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+
+        /* Main Card */
+        .main-card {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #161823;
+            margin-bottom: 24px;
+        }
+
+        /* User Input Section */
+        .user-section {
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .user-input-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .user-avatar.show {
+            display: block;
+        }
+
+        .input-wrapper {
+            flex: 1;
+            display: flex;
+            gap: 8px;
+        }
+
+        .username-input {
+            flex: 1;
+            padding: 10px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .username-input:focus {
+            border-color: #fe2c55;
+        }
+
+        .btn-submit {
+            background-color: #fe2c55;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .btn-submit:hover {
+            background-color: #e02448;
+        }
+
+        .username-display {
+            margin-top: 8px;
+            margin-left: 60px;
+            color: #161823;
+            font-weight: 600;
+            display: none;
+        }
+
+        .username-display.show {
+            display: block;
+        }
+
+        /* History Section */
+        .history-section {
+            margin-top: 20px;
+            display: none;
+        }
+
+        .history-section.show {
+            display: block;
+        }
+
+        .history-title {
+            font-size: 14px;
+            color: #8a8b8f;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .history-item {
+            background: white;
+            border: 1px solid #e8e8e8;
+            border-radius: 6px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .history-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .history-info {
+            flex: 1;
+        }
+
+        .history-username {
+            font-weight: 600;
+            color: #161823;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .history-details {
+            font-size: 12px;
+            color: #8a8b8f;
+        }
+
+        .history-time {
+            font-size: 11px;
+            color: #c4c4c4;
+        }
+
+        /* Promo Banner */
+        .promo-banner {
+            background: linear-gradient(90deg, #fe2c55 0%, #ff5f7d 100%);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .promo-text {
+            margin: 0;
+        }
+
+        .promo-text strong {
+            font-weight: 700;
+        }
+
+        /* Coin Grid */
+        .coin-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .coin-card {
+            background: #fafafa;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            padding: 20px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .coin-card:hover {
+            background: #fff;
+            border-color: #ffe5ec;
+        }
+
+        .coin-card.selected {
+            background: #fff;
+            border-color: #fe2c55;
+        }
+
+        .coin-icon {
+            width: 24px;
+            height: 24px;
+            margin: 0 auto 8px;
+        }
+
+        .coin-amount {
+            font-size: 20px;
+            font-weight: 700;
+            color: #161823;
+            margin-bottom: 4px;
+        }
+
+        .coin-price {
+            font-size: 13px;
+            color: #8a8b8f;
+        }
+
+        /* Checkout */
+        .checkout-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid #e8e8e8;
+        }
+
+        .total-label {
+            font-size: 14px;
+            color: #8a8b8f;
+            margin-right: 12px;
+        }
+
+        .total-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #161823;
+        }
+
+        .btn-recharge {
+            background-color: #ffc6d3;
+            color: white;
+            border: none;
+            padding: 14px 48px;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: not-allowed;
+        }
+
+        .btn-recharge.active {
+            background-color: #fe2c55;
+            cursor: pointer;
+        }
+
+        .btn-recharge.active:hover {
+            background-color: #e02448;
+        }
+
+        /* Footer Card */
+        .footer-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+            cursor: pointer;
+        }
+
+        .footer-icon {
+            font-size: 32px;
+        }
+
+        .footer-text h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .footer-text p {
+            font-size: 13px;
+            color: #8a8b8f;
+        }
+
+        .footer-arrow {
+            margin-left: auto;
+            font-size: 20px;
+            color: #c4c4c4;
+        }
+
+        /* Secure Badge */
+        .secure-wrapper {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .secure-badge {
+            background: #e6f7ed;
+            border: 1px solid #b8e6cb;
+            border-radius: 20px;
+            padding: 6px 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .secure-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+        }
+
+        .secure-text {
+            font-size: 11px;
+            font-weight: 700;
+            color: #059669;
+            text-transform: uppercase;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            max-width: 380px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-icon {
+            width: 64px;
+            height: 64px;
+            background: #10b981;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-check {
+            width: 32px;
+            height: 32px;
+            stroke: white;
+            fill: none;
+            stroke-width: 3;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .modal-message {
+            color: #8a8b8f;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .btn-modal {
+            background: #fe2c55;
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 14px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: none;
+            align-items: center;
+            gap: 10px;
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.show {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .coin-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .search-box {
+                width: 200px;
+            }
+
+            .checkout-bar {
+                flex-direction: column;
+                gap: 16px;
+                align-items: stretch;
+            }
+
+            .btn-recharge {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .user-input-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .username-display {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-logo">
+            <svg class="tiktok-icon" viewBox="0 0 48 48" fill="none">
+                <path d="M38.5 11.4c-2.8-2-4.5-5.2-4.5-8.9h-7v29.2c0 3.7-3 6.7-6.7 6.7-3.7 0-6.7-3-6.7-6.7 0-3.7 3-6.7 6.7-6.7.7 0 1.4.1 2 .3v-7.1c-.7-.1-1.3-.1-2-.1-7.6 0-13.8 6.2-13.8 13.8S12.7 45.5 20.3 45.5c7.6 0 13.8-6.2 13.8-13.8V19.3c3 2.1 6.6 3.3 10.4 3.3v-7c-2.4 0-4.6-.9-6.3-2.2z" fill="#000"/>
+            </svg>
+            <span>TikTok</span>
+        </div>
+        <div class="header-right">
+            <input type="text" class="search-box" placeholder="Cari">
+            <button class="btn-login">Log masuk</button>
+        </div>
+    </header>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <svg width="20" height="20" viewBox="0 0 24 24">
+            <polyline points="20 6 9 17 4 12" stroke="white" fill="none" stroke-width="3"/>
+        </svg>
+        <span id="toastText"></span>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Main Card -->
+        <div class="main-card">
+            <h1 class="page-title">Dapatkan Koin</h1>
+
+            <!-- User Input Section -->
+            <div class="user-section">
+                <div class="user-input-row">
+                    <img id="userAvatar" class="user-avatar" src="" alt="">
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            id="usernameInput" 
+                            class="username-input" 
+                            placeholder="Masukkan username TikTok"
+                        >
+                        <button class="btn-submit" onclick="submitUsername()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                            Kirim
+                        </button>
+                    </div>
+                </div>
+                <div class="username-display" id="usernameDisplay"></div>
+
+                <!-- History Section -->
+                <div class="history-section" id="historySection">
+                    <div class="history-title">Riwayat Transaksi</div>
+                    <div class="history-list" id="historyList"></div>
+                </div>
+            </div>
+
+            <!-- Promo Banner -->
+            <div class="promo-banner">
+                <p class="promo-text">Isi ulang: <strong>Hemat sekitar 25% dengan biaya layanan pihak ketiga yang lebih rendah.</strong></p>
+            </div>
+
+            <!-- Coin Grid -->
+            <div class="coin-grid">
+                <div class="coin-card" onclick="selectCoin(30, 6000, this)">
+                    <svg class="coin-icon" viewBox="0 0 48 48" fill="#FDB833">
+                        <circle cx="24" cy="24" r="22" fill="#FDB833"/>
+                        <path d="M24 8c8.8 0 16 7.2 16 16s-7.2 16-16 16S8 32.8 8 24 15.2 8 24 8m0-2C13.5 6 5 14.5 5 25s8.5 19 19 19 19-8.5 19-19S34.5 6 24 6z" fill="#F39C12"/>
+                    </svg>
+                    <div class="coin-amount">30</div>
+                    <div class="coin-price">Rp6,000</div>
+                </div>
+
+                <div class="coin-card" onclick="selectCoin(350, 69200, this)">
+                    <svg class="coin-icon" viewBox="0 0 48 48" fill="#FDB833">
+                        <circle cx="24" cy="24" r="22" fill="#FDB833"/>
+                    </svg>
+                    <div class="coin-amount">350</div>
+                    <div class="coin-price">Rp69,200</div>
+                </div>
+
+                <div class="coin-card" onclick="selectCoin(700, 138300, this)">
+                    <svg class="coin-icon" viewBox="0 0 48 48" fill="#FDB833">
+                        <circle cx="24" cy="24" r="22" fill="#FDB833"/>
+                    </svg>
+                    <div class="coin-amount">700</div>
+                    <div class="coin-price">Rp138,300</div>
+                </div>
+
+                <div class="coin-card" onclick="selectCoin(1400, 276600, this)">
+                    <svg class="coin-icon" viewBox="0 0 48 48" fill="#FDB833">
+                        <circle cx="24" cy="24" r="22" fill="#FDB833"/>
+                    </svg>
+                    <div class="coin-amount">1,400</div>
+                    <div class="coin-price">Rp276,600</div>
+                </div>
+
+                <div class="coin-card" onclick="selectCoin(3500, 691500, this)">
+                    <svg class="coin-icon" viewBox="0 0 48 48" fill="#FDB833">
+                        <circle cx="24" cy="24" r="22" fill="#FDB833"/>
+                    </svg>
+                    <div class="coin-amount">3,500</div>
+                    <div class="coin-price">Rp691,500</div>
+                </div>
+
+                <div class="coin-card" onclick="selectCoin(7000, 1382900, this)">
+                    <svg class="coin-icon" viewBox="0 0 48 48" fill="#FDB833">
+                        <circle cx="24" cy="24" r="22" fill="#FDB833"/>
+                    </svg>
+                    <div class="coin-amount">7,000</div>
+                    <div class="coin-price">Rp1,382,900</div>
+                </div>
+
+                <div class="coin-card" onclick="selectCoin(17500, 3457200, this)">
+                    <svg class="coin-icon" viewBox="0 0 48 48" fill="#FDB833">
+                        <circle cx="24" cy="24" r="22" fill="#FDB833"/>
+                    </svg>
+                    <div class="coin-amount">17,500</div>
+                    <div class="coin-price">Rp3,457,200</div>
+                </div>
+
+                <div class="coin-card" onclick="selectCoin('Khusus', 0, this)">
+                    <svg class="coin-icon" viewBox="0 0 48 48" fill="#FDB833">
+                        <circle cx="24" cy="24" r="22" fill="#FDB833"/>
+                    </svg>
+                    <div class="coin-amount" style="font-size: 16px;">Khusus</div>
+                    <div class="coin-price">Mendukung jumlah besar</div>
+                </div>
+            </div>
+
+            <!-- Checkout Bar -->
+            <div class="checkout-bar">
+                <div>
+                    <span class="total-label">Total</span>
+                    <span class="total-price" id="totalPrice">Rp0</span>
+                </div>
+                <button class="btn-recharge" id="btnRecharge" onclick="handleRecharge()">Isi ulang</button>
+            </div>
+        </div>
+
+        <!-- Footer Card -->
+        <div class="footer-card">
+            <div class="footer-icon">👋💰</div>
+            <div class="footer-text">
+                <h3>Undang dan Dapatkan Reward</h3>
+                <p>Cari tahu fitur baru ini!</p>
+            </div>
+            <div class="footer-arrow">›</div>
+        </div>
+
+        <!-- Secure Badge -->
+        <div class="secure-wrapper">
+            <div class="secure-badge">
+                <div class="secure-dot"></div>
+                <span class="secure-text">Secure Payment</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-box">
+            <div class="modal-icon">
+                <svg class="modal-check" viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+            </div>
+            <h2 class="modal-title">Berhasil Terkirim!</h2>
+            <p class="modal-message" id="modalMessage"></p>
+            <button class="btn-modal" onclick="closeModal()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let selectedPackage = null;
+        let transactionHistory = [];
+
+        // Load history from localStorage
+        function loadHistory() {
+            const saved = localStorage.getItem('tiktok_history');
+            if (saved) {
+                transactionHistory = JSON.parse(saved);
+                renderHistory();
+            }
+        }
+
+        // Save history to localStorage
+        function saveHistory() {
+            localStorage.setItem('tiktok_history', JSON.stringify(transactionHistory));
+        }
+
+        // Submit Username
+        async function submitUsername() {
+            const username = document.getElementById('usernameInput').value.trim();
+            
+            if (!username) {
+                alert('Silakan masukkan username TikTok');
+                return;
+            }
+
+            // Fetch real TikTok profile picture (via proxy/API)
+            // Untuk demo, kita gunakan placeholder API
+            currentUser = {
+                username: username,
+                avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${username}`
+            };
+
+            // Show avatar and username
+            const avatar = document.getElementById('userAvatar');
+            const display = document.getElementById('usernameDisplay');
+            
+            avatar.src = currentUser.avatar;
+            avatar.classList.add('show');
+            display.textContent = username;
+            display.classList.add('show');
+
+            // Show history if exists
+            if (transactionHistory.length > 0) {
+                document.getElementById('historySection').classList.add('show');
+            }
+        }
+
+        // Enter key support
+        document.getElementById('usernameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                submitUsername();
+            }
+        });
+
+        // Select Coin Package
+        function selectCoin(coins, price, element) {
+            if (!currentUser) {
+                alert('Silakan masukkan username terlebih dahulu');
+                return;
+            }
+
+            // Remove all selected
+            document.querySelectorAll('.coin-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+
+            // Add selected to clicked
+            element.classList.add('selected');
+
+            selectedPackage = { coins, price };
+
+            // Update total
+            const totalPrice = document.getElementById('totalPrice');
+            if (coins === 'Khusus') {
+                totalPrice.textContent = 'Rp0';
+            } else {
+                totalPrice.textContent = formatRupiah(price);
+            }
+
+            // Enable button
+            const btn = document.getElementById('btnRecharge');
+            btn.classList.add('active');
+        }
+
+        // Handle Recharge
+        function handleRecharge() {
+            if (!selectedPackage || !currentUser) {
+                return;
+            }
+
+            const modal = document.getElementById('modal');
+            const message = document.getElementById('modalMessage');
+            
+            message.textContent = `Permintaan topup ${selectedPackage.coins} koin untuk @${currentUser.username} telah berhasil dikirim`;
+            modal.classList.add('show');
+
+            // Add to history
+            const transaction = {
+                username: currentUser.username,
+                avatar: currentUser.avatar,
+                coins: selectedPackage.coins,
+                price: selectedPackage.price,
+                timestamp: new Date().toISOString()
+            };
+
+            transactionHistory.unshift(transaction); // Add to beginning
+            saveHistory();
+        }
+
+        // Close Modal
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.remove('show');
+
+            // Show toast
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toastText');
+            toastText.textContent = `Berhasil! ${selectedPackage.coins} koin sedang diproses`;
+            toast.classList.add('show');
+
+            // Render history
+            renderHistory();
+            document.getElementById('historySection').classList.add('show');
+
+            // Hide toast after 5s
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 5000);
+
+            // Reset selection
+            document.querySelectorAll('.coin-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            selectedPackage = null;
+            document.getElementById('totalPrice').textContent = 'Rp0';
+            document.getElementById('btnRecharge').classList.remove('active');
+        }
+
+        // Render History
+        function renderHistory() {
+            const historyList = document.getElementById('historyList');
+            historyList.innerHTML = '';
+
+            transactionHistory.slice(0, 5).forEach(transaction => {
+                const time = getTimeAgo(new Date(transaction.timestamp));
+                
+                const item = document.createElement('div');
+                item.className = 'history-item';
+                item.innerHTML = `
+                    <img src="${transaction.avatar}" alt="${transaction.username}" class="history-avatar">
+                    <div class="history-info">
+                        <div class="history-username">@${transaction.username}</div>
+                        <div class="history-details">${transaction.coins} koin • ${formatRupiah(transaction.price)}</div>
+                    </div>
+                    <div class="history-time">${time}</div>
+                `;
+                
+                historyList.appendChild(item);
+            });
+        }
+
+        // Format Rupiah
+        function formatRupiah(number) {
+            return 'Rp' + number.toLocaleString('id-ID');
+        }
+
+        // Get Time Ago
+        function getTimeAgo(date) {
+            const seconds = Math.floor((new Date() - date) / 1000);
+            
+            if (seconds < 60) return 'Baru saja';
+            if (seconds < 3600) return Math.floor(seconds / 60) + ' menit lalu';
+            if (seconds < 86400) return Math.floor(seconds / 3600) + ' jam lalu';
+            return Math.floor(seconds / 86400) + ' hari lalu';
+        }
+
+        // Load history on page load
+        loadHistory();
+    </script>
+</body>
+</html>
